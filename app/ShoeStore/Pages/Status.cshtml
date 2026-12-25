@@ -1,0 +1,9 @@
+@page "{code:int}"
+@attribute [Microsoft.AspNetCore.Mvc.IgnoreAntiforgeryToken]
+@{
+    ViewData["Title"] = "Ошибка";
+    var code = RouteData.Values["code"]?.ToString();
+}
+<h1>Ошибка @code</h1>
+<p class="error">@(code switch { "404" => "Страница не найдена", "403" => "У вас нет доступа к этой странице", "400" => "Запрос устарел или неверен. Обновите страницу и повторите", _ => "Запрос не выполнен" })</p>
+<p><a href="/">Вернуться в каталог</a></p>

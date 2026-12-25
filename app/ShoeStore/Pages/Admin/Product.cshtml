@@ -1,0 +1,28 @@
+@page
+@model ProductModel
+@{ ViewData["Title"] = "Товар"; }
+<p><a href="/Admin/Products">← К списку товаров</a></p>
+<h1>@(Model.Id > 0 ? "Изменение товара" : "Новый товар")</h1>
+@foreach (var e in Model.Errors) { <p class="error">@e</p> }
+<form method="post" class="column">
+    <label>Артикул<input name="article" value="@Model.Input.Article"></label>
+    <label>Название<input name="name" value="@Model.Input.Name"></label>
+    <label>Бренд<select name="brandId">@foreach (var b in Model.Brands) { <option value="@b.Id" selected="@(b.Id == Model.Input.BrandId)">@b.Name</option> }</select></label>
+    <label>Категория<select name="categoryId">@foreach (var c in Model.Categories) { <option value="@c.Id" selected="@(c.Id == Model.Input.CategoryId)">@c.Name</option> }</select></label>
+    <label>Цена, ₽<input name="price" inputmode="decimal" value="@(Model.Input.Price == 0 ? "" : Model.Input.Price.ToString("0.##"))"></label>
+    <button>Сохранить</button>
+</form>
+@if (Model.Id > 0)
+{
+    <h2>Размеры, цвета и остатки</h2>
+    <table>
+        <tr><th>Цвет</th><th>Размер</th><th>Остаток</th></tr>
+        @foreach (var v in Model.Variants) { <tr><td>@v.Color</td><td>@(v.Size?.ToString() ?? "—")</td><td>@v.Stock</td></tr> }
+    </table>
+    <form method="post" asp-page-handler="Variant" asp-route-id="@Model.Id" class="panel">
+        <label>Цвет<select name="colorId">@foreach (var c in Model.Colors) { <option value="@c.Id">@c.Name</option> }</select></label>
+        <label>Размер<input type="number" name="size"></label>
+        <label>Остаток<input type="number" name="stock" value="10"></label>
+        <button>Добавить или обновить</button>
+    </form>
+}

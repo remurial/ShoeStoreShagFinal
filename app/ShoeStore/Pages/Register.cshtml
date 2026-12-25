@@ -1,0 +1,12 @@
+@page
+@model RegisterModel
+@{ ViewData["Title"] = "Регистрация"; }
+<h1>Регистрация</h1>
+@if (Model.Error is not null) { <p class="error">@Model.Error</p> }
+<form method="post" class="column">
+    <label>Логин<input name="login"></label>
+    <label>Пароль (от 8 символов)<input type="password" name="password"></label>
+    <label>ФИО<input name="fullName"></label>
+    <label>Телефон<input name="phone" placeholder="+7-900-000-00-00"></label>
+    <button>Зарегистрироваться</button>
+</form>

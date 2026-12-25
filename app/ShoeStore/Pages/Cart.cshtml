@@ -1,0 +1,26 @@
+@page
+@model CartModel
+@{ ViewData["Title"] = "Корзина"; }
+<h1>Корзина</h1>
+@if (Model.Lines.Count == 0)
+{
+    <p>Корзина пуста. <a href="/">Перейти в каталог</a></p>
+}
+else
+{
+<table>
+    <tr><th>Товар</th><th>Цвет</th><th>Размер</th><th>Кол-во</th><th>Сумма, ₽</th><th></th></tr>
+    @foreach (var (row, qty) in Model.Lines)
+    {
+        <tr><td>@row.Name</td><td>@row.Color</td><td>@(row.Size?.ToString() ?? "—")</td><td>@qty</td><td>@((row.Price * qty).ToString("0"))</td>
+            <td><form method="post" asp-page-handler="Remove"><input type="hidden" name="variantId" value="@row.VariantId"><button>Убрать</button></form></td></tr>
+    }
+</table>
+<p><b>Итого: @Model.Lines.Sum(l => l.Row.Price * l.Quantity).ToString("0") ₽</b></p>
+<h2>Оформление заказа</h2>
+<form method="post" class="column" data-confirm="Оформить заказ?">
+    <label>Адрес доставки<input name="address"></label>
+    <label>Способ оплаты<select name="paymentId">@foreach (var p in Model.Payments) { <option value="@p.Id">@p.Name</option> }</select></label>
+    <button>Оформить заказ</button>
+</form>
+}

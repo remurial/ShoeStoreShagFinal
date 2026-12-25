@@ -1,0 +1,18 @@
+@page "{id:int}"
+@model OrderModel
+@{ ViewData["Title"] = "Заказ"; }
+<p><a href="/Admin/Orders">← К списку заказов</a></p>
+<h1>Заказ №@Model.Order.Id</h1>
+<p>@Model.Order.Customer, @Model.Order.Address. Оплата: @Model.Order.Payment. Сумма: <b>@Model.Order.Total.ToString("0") ₽</b></p>
+<form method="post" asp-page-handler="Status" class="panel" data-confirm="Изменить статус заказа? Отмену заказа вернуть нельзя.">
+    <label>Статус<select name="statusId">@foreach (var s in Model.Statuses) { <option value="@s.Id" selected="@(s.Name == Model.Order.Status)">@s.Name</option> }</select></label>
+    <button>Сохранить статус</button>
+</form>
+<table>
+    <tr><th>Товар</th><th>Цвет</th><th>Размер</th><th>Цена, ₽</th><th>Количество</th></tr>
+    @foreach (var l in Model.Lines)
+    {
+        <tr><td>@l.Name</td><td>@l.Color</td><td>@(l.Size?.ToString() ?? "—")</td><td>@l.Price.ToString("0")</td>
+            <td><form method="post" asp-page-handler="Quantity"><input type="hidden" name="variantId" value="@l.VariantId"><input type="number" name="quantity" value="@l.Quantity"><button>Изменить</button></form></td></tr>
+    }
+</table>

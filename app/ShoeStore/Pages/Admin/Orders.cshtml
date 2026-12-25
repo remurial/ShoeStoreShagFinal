@@ -1,0 +1,12 @@
+@page
+@model OrdersModel
+@{ ViewData["Title"] = "Заказы"; }
+<h1>Заказы</h1>
+<table>
+    <tr><th>№</th><th>Дата</th><th>Покупатель</th><th>Адрес</th><th>Оплата</th><th>Статус</th><th>Сумма, ₽</th><th></th></tr>
+    @foreach (var o in Model.Orders)
+    {
+        <tr><td>@o.Id</td><td>@o.Date.ToString("dd.MM.yyyy")</td><td>@o.Customer</td><td>@o.Address</td><td>@o.Payment</td><td>@o.Status</td><td>@o.Total.ToString("0")</td>
+            <td><a href="/Admin/Order/@o.Id">Открыть</a></td></tr>
+    }
+</table>

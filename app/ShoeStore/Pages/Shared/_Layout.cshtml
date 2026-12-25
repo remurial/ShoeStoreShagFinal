@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] — Шаг</title>
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="/">Шаг</a>
+    <nav>
+        <a href="/">Каталог</a>
+        @if (User.IsInRole("customer"))
+        {
+            <a href="/Cart">Корзина</a>
+            <a href="/MyOrders">Мои заказы</a>
+        }
+        @if (User.IsInRole("admin") || User.IsInRole("manager"))
+        {
+            <a href="/Admin/Orders">Заказы</a>
+        }
+        @if (User.IsInRole("admin"))
+        {
+            <a href="/Admin/Products">Товары</a>
+        }
+        <a href="/Health">Подключение к БД</a>
+    </nav>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form method="post" action="/Logout">
+            @Html.AntiForgeryToken()
+            <span>@User.Identity.Name (@User.FindFirstValue(ClaimTypes.Role))</span>
+            <button>Выйти</button>
+        </form>
+    }
+    else
+    {
+        <span><a href="/Login">Войти</a> <a href="/Register">Регистрация</a></span>
+    }
+</header>
+<main>
+    @if (TempData["Ok"] is string ok) { <p class="ok">@ok</p> }
+    @if (TempData["Error"] is string error) { <p class="error">@error</p> }
+    @RenderBody()
+</main>
+<dialog id="confirm"><form method="dialog"><p></p><button value="yes">Подтвердить</button> <button value="no">Отмена</button></form></dialog>
+<script src="/site.js"></script>
+</body>
+</html>

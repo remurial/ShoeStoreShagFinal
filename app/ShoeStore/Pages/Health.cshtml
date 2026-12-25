@@ -1,0 +1,10 @@
+@page
+@model HealthModel
+@{ ViewData["Title"] = "Подключение к БД"; }
+<h1>Подключение к базе данных</h1>
+<p class="ok">Соединение установлено</p>
+<table>
+    <tr><th>Сервер</th><td>@Model.Version</td></tr>
+    <tr><th>База данных</th><td>@Model.Database</td></tr>
+    <tr><th>Таблиц в схеме public</th><td>@Model.Tables</td></tr>
+</table>

@@ -1,0 +1,11 @@
+@page
+@model LoginModel
+@{ ViewData["Title"] = "Вход"; }
+<h1>Авторизация</h1>
+@if (Model.Error is not null) { <p class="error">@Model.Error</p> }
+<form method="post" class="column">
+    <label>Логин<input name="login" value="@Model.Login"></label>
+    <label>Пароль<input type="password" name="password"></label>
+    <button>Войти</button>
+    <a href="/Register">Регистрация</a>
+</form>

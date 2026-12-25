@@ -1,0 +1,56 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Каталог"; }
+<h1>Каталог</h1>
+<form method="get" class="panel">
+    <label>Поиск<input name="search" value="@Model.Filter.Search" placeholder="название или артикул"></label>
+    <label>Бренд
+        <select name="brand"><option value="">Все</option>
+        @foreach (var b in Model.Brands) { <option value="@b.Id" selected="@(Model.Filter.Brand == b.Id)">@b.Name</option> }
+        </select></label>
+    <label>Категория
+        <select name="category"><option value="">Все</option>
+        @foreach (var c in Model.Categories) { <option value="@c.Id" selected="@(Model.Filter.Category == c.Id)">@c.Name</option> }
+        </select></label>
+    <label>Цена от<input type="number" name="minPrice" min="0" value="@Model.Filter.MinPrice?.ToString("0")"></label>
+    <label>Цена до<input type="number" name="maxPrice" min="0" value="@Model.Filter.MaxPrice?.ToString("0")"></label>
+    <label>Сортировка
+        <select name="sort">
+            <option value="name" selected="@(Model.Filter.Sort is null or "name")">По названию</option>
+            <option value="price_asc" selected="@(Model.Filter.Sort == "price_asc")">Сначала дешёвые</option>
+            <option value="price_desc" selected="@(Model.Filter.Sort == "price_desc")">Сначала дорогие</option>
+        </select></label>
+    <button>Показать</button>
+    <a href="/">Сбросить</a>
+</form>
+@if (Model.Rows.Count == 0)
+{
+    <p>По вашему запросу ничего не найдено.</p>
+}
+else
+{
+<table>
+    <tr><th>Артикул</th><th>Название</th><th>Бренд</th><th>Категория</th><th>Цвет</th><th>Размер</th><th>Цена, ₽</th><th>Остаток</th><th></th></tr>
+    @foreach (var r in Model.Rows)
+    {
+        <tr>
+            <td>@r.Article</td><td>@r.Name</td><td>@r.Brand</td><td>@r.Category</td><td>@r.Color</td>
+            <td>@(r.Size?.ToString() ?? "—")</td><td>@r.Price.ToString("0")</td><td>@r.Stock</td>
+            <td>
+                @if (User.IsInRole("customer"))
+                {
+                    <form method="post">
+                        <input type="hidden" name="variantId" value="@r.VariantId">
+                        <input type="number" name="quantity" value="1">
+                        <button>В корзину</button>
+                    </form>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a href="/Login">Войдите, чтобы купить</a>
+                }
+            </td>
+        </tr>
+    }
+</table>
+}
